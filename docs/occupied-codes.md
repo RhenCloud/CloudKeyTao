@@ -17,9 +17,9 @@
 
 | 表 | 条目数 | 权重刻度 |
 |---|---:|---|
-| `cloudkeytao.phrase.dict.yaml` | 123,997 | — |
+| `cloudkeytao.phrase.dict.yaml` | 124,293 | — |
 | `cloudkeytao.single.dict.yaml` | 17,750 | 10–14（高频字，刻度小） |
-| `cloudkeytao.supplement.dict.yaml` | 263 | 100–106（字根，刻度大） |
+| `cloudkeytao.supplement.dict.yaml` | 277 | 100–106（字根，刻度大） |
 
 > ⚠️ 两个单字表的权重刻度**不可比**（single 是 10–14，supplement 是 100–106）。
 > 合并时必须归一，否则 supplement 的字根会全面压过高频字。

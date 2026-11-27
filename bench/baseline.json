@@ -1,7 +1,7 @@
 {
   "_note": "由 scripts/bench.py 生成。语料为占位文本（Q27），绝对值仅本仓库内可比。",
   "corpus": "bench/corpus.txt",
-  "upstream_keytao_rev": "3e11969655105b267aceebd5b2594374b8dfe7cc",
+  "upstream_keytao_rev": "c7c8327b35600caaa47223050ffc058fff915bbe",
   "tables": [
     "cloudkeytao.single",
     "cloudkeytao.phrase",

@@ -13,7 +13,7 @@
 
     # 骨架方案：词库、Lua 模块、punctuator、recognizer 等全部来自这里。
     KeyTao = {
-      url = "github:xkinput/KeyTao/3e11969655105b267aceebd5b2594374b8dfe7cc";
+      url = "github:xkinput/KeyTao/c7c8327b35600caaa47223050ffc058fff915bbe";
       flake = false;
     };
 

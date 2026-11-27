@@ -2,7 +2,7 @@
 # CloudKeyTao 构建脚本 —— 产物的唯一入口。
 #
 # 输入：
-#   KEYTAO_SRC  上游 KeyTao 仓库根目录（必须含 rime/ 与 schema/desktop/）
+#   KEYTAO_SRC  上游 KeyTao 仓库根目录（fc7052e 起 schema 已并入 rime/）
 #   XMJD6_SRC   上游 xmjd6-rere 仓库根目录（M2 起用于词库加工，M1 可为空）
 #   OUT         输出目录，默认 dist/rime
 #
@@ -39,7 +39,8 @@ die()  { printf '[build] ERROR: %s\n' "$*" >&2; exit 1; }
 # ── 0. 前置检查 ──────────────────────────────────────────────────────────────
 [ -n "$KEYTAO_SRC" ]                || die "KEYTAO_SRC 未设置（nix develop 会自动导出；手动构建见 README）"
 [ -d "$KEYTAO_SRC/rime" ]           || die "KEYTAO_SRC=$KEYTAO_SRC 下找不到 rime/"
-[ -d "$KEYTAO_SRC/schema/desktop" ] || die "KEYTAO_SRC=$KEYTAO_SRC 下找不到 schema/desktop/"
+[ -f "$KEYTAO_SRC/rime/keytao.schema.yaml" ] \
+    || die "KEYTAO_SRC=$KEYTAO_SRC 下找不到 rime/keytao.schema.yaml（fc7052e 前的旧布局已不再支持）"
 [ -f "$REPO_ROOT/overlay/rime.lua" ]              || die "缺少 overlay/rime.lua"
 [ -f "$REPO_ROOT/overlay/schema-meta.yaml" ]      || die "缺少 overlay/schema-meta.yaml"
 [ -f "$REPO_ROOT/scripts/normalize.py" ]          || die "缺少 scripts/normalize.py"
@@ -63,8 +64,6 @@ mkdir -p "$OUT/lua"
 # ── 2. 上游核心文件（与上游 default.nix 的产物定义一致）─────────────────────
 # 2a. rime/ 全部内容：词库、opencc、symbols、上游 lua、上游 rime.lua
 cp -r "$KEYTAO_SRC/rime/." "$OUT"/
-# 2b. 桌面平台 schema（keytao.schema.yaml 在这里进入产物，稍后由 normalize.py 内联）
-cp "$KEYTAO_SRC"/schema/desktop/*.yaml "$OUT"/
 
 # 2c. 上游文件在 nix store 里是 444（只读），cp -r 会把只读权限带进产物，
 #     导致后续覆盖同名文件时 permission denied。统一加回写权限。

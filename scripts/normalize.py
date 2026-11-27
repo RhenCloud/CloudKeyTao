@@ -212,7 +212,7 @@ def main() -> None:
         staged = out / "keytao.schema.yaml"
         if not staged.is_file():
             raise BuildError(
-                "产物里没有 keytao.schema.yaml —— 请确认 KEYTAO_SRC/schema/desktop/ 已拷入，"
+                "产物里没有 keytao.schema.yaml —— 请确认上游 rime/ 已拷入，"
                 "且 DROP_FILES 中 schema 的删除发生在本步之后"
             )
         build_schema(out, staged, args.meta)
