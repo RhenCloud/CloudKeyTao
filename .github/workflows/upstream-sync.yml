@@ -60,6 +60,12 @@ jobs:
           sed -i "s|KeyTao/[0-9a-f]\{40\}\"|KeyTao/$LATEST\"|" flake.nix
           grep -n "KeyTao/" flake.nix
           nix flake lock
+          # 上游词库变了，占用清单必然漂移 —— 这是预期的，不是 bug。
+          # 先构建、再重生成清单、最后跑 check-all 验收（其内部的
+          # occupied --check 步就一定是绿的），改动随 PR 一起提交，
+          # review 时可以直接看到上游词库对编码占用的影响。
+          nix develop --command ./scripts/build.sh
+          nix develop --command python3 scripts/gen-occupied-doc.py
           nix develop --command ./scripts/check-all.sh
 
       - name: 提交 PR
@@ -74,7 +80,8 @@ jobs:
           bot="41898282+github-actions[bot]"
           git config user.email "$bot@users.noreply.github.com"
           git checkout -b "$branch"
-          git add flake.nix flake.lock
+          git add flake.nix flake.lock docs/occupied-codes.md \
+            dicts/cloudkeytao.occupied.dict.yaml
           git commit -m "chore(upstream): 跟进 KeyTao ${LATEST:0:8}"
           git push origin "$branch"
 
