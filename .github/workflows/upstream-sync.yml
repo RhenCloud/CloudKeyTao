@@ -79,6 +79,11 @@ jobs:
           git config user.name  "github-actions[bot]"
           bot="41898282+github-actions[bot]"
           git config user.email "$bot@users.noreply.github.com"
+          # checkout 用了 persist-credentials: false（不让默认凭据留在 config 里），
+          # 所以 git push 没有任何凭据可用。gh 能读 GH_TOKEN，但 git 不会。
+          # 这一步把 gh 注册为 git 的 credential helper，push 时按需取 token，
+          # token 不落盘、不进 remote URL。
+          gh auth setup-git
           git checkout -b "$branch"
           git add flake.nix flake.lock docs/occupied-codes.md \
             dicts/cloudkeytao.occupied.dict.yaml
