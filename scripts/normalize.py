@@ -28,6 +28,8 @@ from pathlib import Path
 #   keytao-bj          : 并击方案
 #   keytao-cx          : 供 bj 用的辅助表
 #   keytao-dz          : 纯单字方案（用户明确不用）
+#   keytao-yjl         : 语句流方案（上游后期新增，用户明确不用）
+#   keytao-luna        : 朙月拼写索引方案（上游后期新增，依赖外部 luna_pinyin 表）
 #   keytao.css-single  : 可选外挂表，extended 里是注释状态，不启用
 #   keytao.schema.yaml : 由 cloudkeytao.schema.yaml 取代（内联）
 DROP_FILES = [
@@ -37,6 +39,9 @@ DROP_FILES = [
     "keytao-bj.schema.yaml",
     "keytao-cx.schema.yaml",
     "keytao-cx.dict.yaml",
+    "keytao-yjl.schema.yaml",
+    "keytao-yjl.extended.dict.yaml",
+    "keytao-luna.schema.yaml",
     "keytao.css-single.dict.yaml",
 ]
 
@@ -180,11 +185,21 @@ def assert_no_leftovers(out: Path) -> None:
 
 
 def drop_unused(out: Path) -> None:
+    # drop_unused 在词库改名之后运行：schema 文件没有表头不参与改名，
+    # 但 .dict.yaml 已经被改成 cloudkeytao-* 前缀。所以每个条目都要
+    # 同时试原名和改名后的名字，否则 dict 文件会漏删（历史上
+    # keytao-dz.extended / keytao.css-single 就是这样残留在产物里的）。
     for name in DROP_FILES:
-        p = out / name
-        if p.exists():
-            p.unlink()
-            log(f"移除多方案产物: {name}")
+        # keytao.schema.yaml 是唯一的例外：它的改名后形式（cloudkeytao.schema.yaml）
+        # 不是多方案残留，而是我们刚生成的主方案本身，绝对不能删。
+        candidates = [name]
+        if name.startswith("keytao") and name != "keytao.schema.yaml":
+            candidates.append("cloudkeytao" + name[len("keytao") :])
+        for candidate in candidates:
+            p = out / candidate
+            if p.exists():
+                p.unlink()
+                log(f"移除多方案产物: {candidate}")
 
 
 def main() -> None:

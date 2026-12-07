@@ -271,7 +271,16 @@ require_grep cloudkeytao.extended.dict.yaml "  - cloudkeytao.local"
 require_abs keytao.schema.yaml
 require_abs keytao-bj.schema.yaml
 require_abs keytao-dz.schema.yaml
+require_abs keytao-cx.schema.yaml
+require_abs keytao-yjl.schema.yaml
+require_abs keytao-luna.schema.yaml
 require_abs keytao-dz.extended.dict.yaml
+# 多方案词库在 normalize 中被改名后才删除，残留的名字是 cloudkeytao-* 前缀。
+# 只查 keytao-* 原名的话这些断言永远不会触发（文件已被改名），所以两边都要查。
+require_abs cloudkeytao-dz.extended.dict.yaml
+require_abs cloudkeytao-yjl.extended.dict.yaml
+require_abs cloudkeytao-cx.dict.yaml
+require_abs cloudkeytao.css-single.dict.yaml
 
 # 兜底：产物里只能有一个**方案** schema，且不能有 keytao.* 词库文件
 #
