@@ -92,7 +92,10 @@ jobs:
           # 上一轮 run 可能已经把分支推上去但倒在了后续步骤（留孤儿），
           # 也可能已有 open PR —— 两种情况下 force push 都是对的：
           # 要么覆盖无主的同名分支，要么把最新构建结果更到已有 PR 上。
-          git push --force-with-lease origin "$branch"
+          # 不能用 --force-with-lease：checkout 的是 main 浅克隆，本地没有
+          # upstream-sync/* 的 remote-tracking ref，lease 无从校验（stale info）。
+          # 这个分支由本工作流独占，force 不会覆盖任何人的工作。
+          git push --force origin "$branch"
           # 已有 open PR 就不再重复创建（分支更新会自动反映到 PR 里）。
           pr_count=$(gh pr list --state open --head "$branch" \
             --json number --jq length)
