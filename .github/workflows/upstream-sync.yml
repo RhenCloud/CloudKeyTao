@@ -88,7 +88,18 @@ jobs:
           git add flake.nix flake.lock docs/occupied-codes.md \
             dicts/cloudkeytao.occupied.dict.yaml
           git commit -m "chore(upstream): 跟进 KeyTao ${LATEST:0:8}"
-          git push origin "$branch"
+          # 分支名由上游 commit 决定，是唯一且内容确定性的。
+          # 上一轮 run 可能已经把分支推上去但倒在了后续步骤（留孤儿），
+          # 也可能已有 open PR —— 两种情况下 force push 都是对的：
+          # 要么覆盖无主的同名分支，要么把最新构建结果更到已有 PR 上。
+          git push --force-with-lease origin "$branch"
+          # 已有 open PR 就不再重复创建（分支更新会自动反映到 PR 里）。
+          pr_count=$(gh pr list --state open --head "$branch" \
+            --json number --jq length)
+          if [ "$pr_count" -gt 0 ]; then
+            echo "已存在 open PR，分支已更新，跳过创建"
+            exit 0
+          fi
 
           # PR 正文要写清楚「这是行为变更，不是依赖升级」
           {
