@@ -17,7 +17,7 @@
 
 | 表 | 条目数 | 权重刻度 |
 |---|---:|---|
-| `cloudkeytao.phrase.dict.yaml` | 125,038 | — |
+| `cloudkeytao.phrase.dict.yaml` | 125,097 | — |
 | `cloudkeytao.single.dict.yaml` | 17,752 | 10–14（高频字，刻度小） |
 | `cloudkeytao.supplement.dict.yaml` | 277 | 100–106（字根，刻度大） |
 
