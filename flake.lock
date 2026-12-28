@@ -3,17 +3,17 @@
     "KeyTao": {
       "flake": false,
       "locked": {
-        "lastModified": 1796522414,
-        "narHash": "sha256-L8rAI+yccraFvWyRIrzXq0QDiwZ/uJVFpApVjx95yFw=",
+        "lastModified": 1798445677,
+        "narHash": "sha256-dmZrA6Pr2a8AMKVoEqx8Bn3JipmGe79dgAy9V3hv8mc=",
         "owner": "xkinput",
         "repo": "KeyTao",
-        "rev": "c16058bfbd2fcc93117ad63a7fb46f287bdf97c6",
+        "rev": "c006e5e43f6562bef899758da87fc88064f0a235",
         "type": "github"
       },
       "original": {
         "owner": "xkinput",
         "repo": "KeyTao",
-        "rev": "c16058bfbd2fcc93117ad63a7fb46f287bdf97c6",
+        "rev": "c006e5e43f6562bef899758da87fc88064f0a235",
         "type": "github"
       }
     },
